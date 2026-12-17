@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bsky-delete"
+version = "0.1.0"
+description = "Delete old Bluesky posts (preserving pinned posts), reposts, and likes via separate CLI commands."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "atproto>=0.0.55",
+    "python-dotenv>=1.0.0",
+    "truststore>=0.10.0",
+]
+
+[project.scripts]
+bsky-delete = "bsky_delete.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bsky_delete"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
